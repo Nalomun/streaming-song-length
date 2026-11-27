@@ -3,18 +3,17 @@ DS4200 final project: Billboard Hot 100 (2000–2023) joined to the Spotify 1M T
 
 ## Team notes: what changed (Quinn, Nov 27)
 **Rushil (chart 4):**
-- Use `ext_genre_family` in `hits_clean.csv` as the genre column. It comes from each artist's Last.fm tags. Spotify's `genre` turned out to be the scraper's search keyword, so Beyoncé, Ariana Grande and Chris Brown were all "dance".
-  About 42% of hits moved family, and Electronic & Dance went from ~2,300 hits to ~300. The old `genre` / `genre_family` columns are unchanged, so nothing breaks; it's a column swap.
+- Use `ext_genre_family` in `hits_clean.csv` as the genre column. It comes from each artist's Last.fm tags. About 42% of hits moved family, and Electronic & Dance went from ~2,300 hits to ~300. The old `genre` / `genre_family` columns are unchanged.
 - Catch: the all-music side (`genre_family_yearly.csv`) still uses Spotify's labels, since we couldn't look up 64k artists, so the hits and all-music lines define genre a bit differently. This is in the limitations.
 - Latin & Global (137 matched hits) and Jazz, Classical & Other (238) are thin for by-year lines.
-- Chart colors so far: hits `#2a78d6` (blue), all music `#eb6834` (orange). Are you using the same pair?
+- Chart colors so far: hits `#2a78d6` (blue), all music `#eb6834` (orange).
 
 **Naa (site + chart 5):**
 - Charts 1 and 2 are in `figures/` as standalone `.html` (embed with an iframe) and `.png`: `chart1_length_trend`, `chart2_genre_heatmap`.
 - Sankey data: `data/processed/tableau_sankey_duration_outcome.csv`, one row per period × duration band × chart outcome, with `songs`, `share_of_period`, `share_of_band`, and sort columns (details in 01, section 8).
 - Draft text for the data section and charts 1–2 is in `writeups/quinn.md`.
 
-**Everyone:** the match rate is now 78% (was 77%). Medians barely moved (2000: 4:05, 2022: 3:12).
+In total the match rate is now 78% (was 77%). Medians barely moved (Currently 2000: 4:05, 2022: 3:12).
 
 ## Run order
 1. `01_data_prep.ipynb` cleans both datasets and writes `data/processed/`
