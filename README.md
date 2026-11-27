@@ -1,6 +1,21 @@
 # Has Streaming Made Hit Songs Shorter?
 DS4200 final project: Billboard Hot 100 (2000–2023) joined to the Spotify 1M Tracks dataset.
 
+## Team notes: what changed (Quinn, Nov 27)
+**Rushil (chart 4):**
+- Use `ext_genre_family` in `hits_clean.csv` as the genre column. It comes from each artist's Last.fm tags. Spotify's `genre` turned out to be the scraper's search keyword, so Beyoncé, Ariana Grande and Chris Brown were all "dance".
+  About 42% of hits moved family, and Electronic & Dance went from ~2,300 hits to ~300. The old `genre` / `genre_family` columns are unchanged, so nothing breaks; it's a column swap.
+- Catch: the all-music side (`genre_family_yearly.csv`) still uses Spotify's labels, since we couldn't look up 64k artists, so the hits and all-music lines define genre a bit differently. This is in the limitations.
+- Latin & Global (137 matched hits) and Jazz, Classical & Other (238) are thin for by-year lines.
+- Chart colors so far: hits `#2a78d6` (blue), all music `#eb6834` (orange). Are you using the same pair?
+
+**Naa (site + chart 5):**
+- Charts 1 and 2 are in `figures/` as standalone `.html` (embed with an iframe) and `.png`: `chart1_length_trend`, `chart2_genre_heatmap`.
+- Sankey data: `data/processed/tableau_sankey_duration_outcome.csv`, one row per period × duration band × chart outcome, with `songs`, `share_of_period`, `share_of_band`, and sort columns (details in 01, section 8).
+- Draft text for the data section and charts 1–2 is in `writeups/quinn.md`.
+
+**Everyone:** the match rate is now 78% (was 77%). Medians barely moved (2000: 4:05, 2022: 3:12).
+
 ## Run order
 1. `01_data_prep.ipynb` cleans both datasets and writes `data/processed/`
 2. `02_checkpoint_charts.ipynb` builds charts 1 and 2 into `figures/` (`.html` for embedding + `.png`)
@@ -20,6 +35,7 @@ Output: `artist_tags_lastfm.csv` (one row per artist, top 10 tags) and the raw `
 | `hits_clean.csv` | 10,432 | one row per Hot 100 song that debuted 2000–2023; Spotify fields filled for the 7,890 matched songs (`matched == True`) |
 | `all_music_yearly.csv` | 24 | "all music" baseline: yearly median / 25th / 75th percentile track length from all 1.16M Spotify tracks |
 | `genre_family_yearly.csv` | 168 | same summaries by genre family × year (track-level `genre` keyword) |
+| `tableau_sankey_duration_outcome.csv` | 18 | Sankey table for chart 5: period × duration band × chart outcome |
 | `artist_genre_family_yearly.csv` | 168 | same summaries by **artist-level** genre family × year, to compare with `artist_genre_family` on hits |
 
 Key columns in `hits_clean.csv`: `debut_year`, `era`, `peak_pos`, `weeks_on_chart`, `top10`, `number_one`,
