@@ -255,15 +255,29 @@ footer {
     </div>
 
     <p>
-        Popular songs have been getting shorter. One possible
-        explanation is that streaming changes the incentives
-        for artists to attract and retain listeners.
-        Our project examines song length and musical
-        characteristics from 2000 to 2022, spanning the shift
-        from CDs and downloads toward streaming.
-        We investigate whether the observed changes are
-        consistent with that explanation, rather than
-        attempting to prove causation.
+        Popular songs have been getting shorter over time.
+        In 2000, almost no Hot 100 hits ran under three minutes;
+        by 2022, more than a third did.
+        One possible explanation is how streaming pays artists.
+        On Spotify, a play only counts as a stream after
+        30 seconds, and artists are paid based on their share
+        of total streams.
+        That gives artists an incentive to grab listeners
+        immediately and to keep songs short enough that people
+        replay them rather than skip or tune out, since three
+        short plays earn more than one long one.
+        If that's true, streaming is changing not just how
+        music is distributed, but what music sounds like.
+    </p>
+
+    <p>
+        This project examines how song length and musical
+        characteristics have changed from 2000 to 2022, a period
+        that spans the shift from CDs and downloads to streaming.
+        The topic matters because it's a concrete example of a
+        platform's payment rules reshaping a creative product.
+        It's also relevant to anyone who listens to music,
+        which is nearly everyone.
     </p>
 
     <p>
@@ -280,27 +294,44 @@ footer {
 
     <ol>
         <li>
-            Track song-length trends for Billboard Hot 100
-            hits and the wider Spotify sample.
-        </li>
-
-        <li>Compare changes across genre families.</li>
-
-        <li>
-            Examine how audio features changed alongside
-            duration.
+            <strong>Is it true?</strong> Track the song-length
+            trend from 2000 to 2022 for Billboard Hot 100 hits
+            and for music overall. (Chart 1)
         </li>
 
         <li>
-            Compare artists who charted in both earlier
-            and later periods.
+            <strong>Is it consistent?</strong> Compare genre
+            families, to see whether shortening happened
+            everywhere or only in certain genres. (Chart 2)
         </li>
 
         <li>
-            Compare the relationship between duration and
-            peak chart outcome across two eras.
+            <strong>What else changed?</strong> Check whether hits
+            also changed in sound (energy, danceability,
+            speechiness and more) as they got shorter. (Chart 3)
+        </li>
+
+        <li>
+            <strong>Same artists, or new ones?</strong> Follow
+            artists who charted both before and after streaming,
+            to see whether they shortened their own songs or
+            whether artists who make shorter songs took over
+            the charts. (Chart 4)
+        </li>
+
+        <li>
+            <strong>Are shorter songs rewarded?</strong> Compare
+            how often hits of each length reached the Top 10
+            before and during streaming. (Chart 5)
         </li>
     </ol>
+
+    <p>
+        We don't have stream counts or revenue data, so our
+        conclusions describe what is more consistent with the
+        streaming explanation, not proof that streaming caused
+        the change.
+    </p>
 </section>
 
 <section id="data">
@@ -329,6 +360,9 @@ footer {
         The Spotify dataset provides duration, genre and
         audio features; its full sample serves as a
         comparison baseline, not a census of all music.
+        For hits, genre comes from each artist's top Last.fm
+        tags, grouped into seven families; the all-music
+        baseline still uses Spotify's own genre labels.
     </p>
 </section>
 
@@ -475,7 +509,7 @@ footer {
     </p>
 
     <p class="hint">
-        Interact: use the genre dropdown below the chart
+        Interact: use the genre dropdown above the chart
         and hover over an artist's dots for details.
     </p>
 
@@ -524,6 +558,8 @@ footer {
         different sample sizes.
         The links represent categorical relationships,
         not changes in individual songs over time.
+        Here the streaming era starts in 2012; charts 3 and 4
+        skip 2012–15 to compare clearly separated periods.
     </p>
 
     <p class="hint">
@@ -644,6 +680,9 @@ footer {
             The shortest hits became more competitive within
             the Hot 100 sample, while the Top 10 share of
             longer songs declined.
+            That band is small, though: only 31 hits ran under
+            2:30 in 2000–11 (none reached the Top 10), against
+            218 in 2012–22 (15 did).
             Longer hits nevertheless retained the higher
             Top 10 share in both eras.
             These results cannot tell us whether short songs
