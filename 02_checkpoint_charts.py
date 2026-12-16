@@ -240,7 +240,7 @@ save_and_show(chart1, "chart1_length_trend")
 # ## Chart 2: Which genres changed the most?
 # Each cell is a genre family's median track length in one year, compared with that family's own 2000–02 median. Red means shorter, blue means longer. The column on the right gives each family's total change by 2020–22, and the rows are sorted by it, most-shortened on top.
 # Measuring each family against its own baseline keeps naturally long genres (electronic) from swamping naturally short ones (punk inside rock).
-# The data is the full Spotify file, about 2,000–20,000 tracks per cell. Hits are too sparse for some families (55 matched Latin hits in total). The chart is static on purpose: it is the overview that the interactive genre explorer (chart 4) drills into.
+# The data is the full Spotify file, about 2,000–20,000 tracks per cell. Hits are too sparse in some families for yearly medians. The chart is static on purpose: it is the overview, and the interactive charts that follow add the detail.
 
 
 g = genre_yearly[genre_yearly.year <= LAST_YEAR].copy()
@@ -379,7 +379,7 @@ save_and_show(chart3, "chart3_audio_features")
 
 
 # **Takeaway:** hits didn't just get shorter. Compared with 2000–11, hits from 2016–22 sound noticeably different.
-# Energy (−0.09) and valence, or positivity (−0.08), both drop sharply around 2015. Danceability (+0.06) climbs steadily from about 2013, speechiness rises from 2016 and peaks in 2018 (+0.05, about 47% above its 2000–11 level), and acousticness (+0.05) picks up from about 2017.
+# Energy (−0.09) and valence, or positivity (−0.08), both drop sharply around 2015. Danceability (+0.06) climbs steadily from about 2013, speechiness rises from 2016 and peaks in 2018 (+0.07, about 68% above its 2000–11 level), and acousticness (+0.05) picks up from about 2017.
 # Most of these shifts line up with the years when song length falls fastest, which suggests shorter songs came with a broader change in what hits sound like. The rise in speechiness likely reflects hip-hop taking a larger share of the charts, so part of the change may come from which genres are charting rather than songs in every genre changing. These are patterns that happened at the same time, not proof that one caused the other.
 
 
@@ -387,7 +387,7 @@ save_and_show(chart3, "chart3_audio_features")
 # Hits could be getting shorter because the same artists started writing shorter songs, or because artists who make shorter songs took over the charts. This chart separates the two by following artists who had hits in both periods.
 # Each row is one lead artist with at least 3 matched hits in 2000–11 and in 2016–22. The gray dot is their median hit length before streaming; the colored dot is 2016–22 (red = shorter, blue = longer). Dashed lines show all hits in each period for comparison.
 #
-# **Interaction:** filter by genre with the menu below the chart. Hover a dot for song counts and the artist's biggest recent hit.
+# **Interaction:** filter by genre with the menu above the chart. Hover a dot for song counts and the artist's biggest recent hit.
 
 
 MIN_SONGS = 3  # matched hits needed in each period for an artist to be included
